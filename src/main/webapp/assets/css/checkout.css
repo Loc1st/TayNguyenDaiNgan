@@ -1,0 +1,102 @@
+/* CSS cho trang Checkout */
+:root {
+  /* Màu vàng chủ đạo, không dùng màu tím */
+  --color-primary: rgb(234 205 110 / 90%);
+  --color-primary-light: #eae7d6;
+  --color-primary-dark: #c9a227;
+  --color-accent: #d4a520;
+  --color-background: #faf9f7;
+  --color-card: #ffffff;
+  --color-text: #2c2c2c;
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-muted-bg: #f3f4f6;
+  --color-success: #22c55e;
+  --color-danger: #ef4444;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+.container-checkout {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff7ed;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(120,53,15,0.10);
+    padding: 112px 24px;
+}
+.checkout-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #78350f;
+    margin-bottom: 24px;
+    text-align: center;
+}
+.checkout-form label {
+    font-weight: 500;
+    color: #78350f;
+}
+.checkout-form input,
+.checkout-form select,
+.checkout-form textarea {
+    border-radius: 8px;
+    border: 2px solid #fbbf24;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    width: 100%;
+    font-size: 1rem;
+    background: #fff;
+    transition: border-color 0.2s;
+}
+.checkout-form input:focus,
+.checkout-form select:focus,
+.checkout-form textarea:focus {
+    border-color: #78350f;
+    outline: none;
+}
+.checkout-summary {
+    background: #fefce8;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+    border: 1px solid #fbbf24;
+}
+.checkout-summary h5 {
+    color: #d97706;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+.checkout-btn {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+    color: #78350f;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 0;
+    width: 100%;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 16px rgba(120,53,15,0.10);
+    transition: background 0.2s;
+}
+.checkout-btn:hover {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: var(--shadow-lg);
+}
+@media (max-width: 600px) {
+    .container-checkout {
+        padding: 16px 4px;
+    }
+    .checkout-title {
+        font-size: 1.3rem;
+    }
+}

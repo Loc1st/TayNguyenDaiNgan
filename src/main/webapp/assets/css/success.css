@@ -1,0 +1,102 @@
+/* CSS cho trang Đặt hàng thành công */
+:root {
+  /* Màu vàng chủ đạo theo yêu cầu */
+  --color-primary: rgb(234 205 110 / 90%);
+  --color-primary-light: #e2dec6;
+  --color-primary-dark: #c9a227;
+  --color-accent: #d4a520;
+  --color-background: #faf9f7;
+  --color-card: #ffffff;
+  --color-text: #2c2c2c;
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-muted-bg: #f3f4f6;
+  --color-success: #22c55e;
+  --color-danger: #ef4444;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+.success-section {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: bgFadeIn 1.2s;
+}
+@keyframes bgFadeIn {
+  from { filter: blur(8px) brightness(0.8); }
+  to { filter: blur(0) brightness(1); }
+}
+.success-card {
+  background: #fff;
+  border-radius: 2rem;
+  box-shadow: 0 8px 32px rgba(34,197,94,0.12), 0 1.5px 8px #fbbf24;
+  padding: 48px 32px 40px 32px;
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+  animation: cardPop 0.7s cubic-bezier(.68,-0.55,.27,1.55);
+}
+@keyframes cardPop {
+  0% { transform: scale(0.7) rotate(-8deg); opacity: 0; }
+  70% { transform: scale(1.05) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); }
+}
+.success-icon {
+  font-size: 3.5rem;
+  color: #16a34a;
+  margin-bottom: 18px;
+  animation: iconBounce 1.2s;
+}
+@keyframes iconBounce {
+  0% { transform: scale(0.2); opacity: 0; }
+  60% { transform: scale(1.2); opacity: 1; }
+  80% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+.success-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #16a34a;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+.success-message {
+  font-size: 1.1rem;
+  color: #78350f;
+  margin-bottom: 24px;
+}
+.btn-continue {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);  color: #000000;
+  font-weight: 600;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 36px;
+  font-size: 1.1rem;
+  box-shadow: 0 2px 8px rgba(251,191,36,0.10);
+  margin-top: 10px;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+  text-decoration: none;
+}
+.btn-continue:hover {
+  background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
+  color: #000000;
+  transform: translateY(-2px) scale(1.04);
+  text-decoration: none;
+}
+@media (max-width: 600px) {
+  .success-card { padding: 28px 8px 24px 8px; }
+  .success-title { font-size: 1.3rem; }
+}
