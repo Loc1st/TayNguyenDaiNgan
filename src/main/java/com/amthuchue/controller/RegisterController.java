@@ -9,48 +9,54 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
-import java.util.UUID;
 
-@WebServlet("/register")
+@WebServlet(name = "RegisterController", value = "/register")
 public class RegisterController extends HttpServlet {
-
-    private final NguoiDungDAO nguoiDungDAO = new NguoiDungDAO();
+    private NguoiDungDAO nguoiDungDAO = new NguoiDungDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        // Đã xóa chữ /webapp
-        request.getRequestDispatcher("/views/dangky/Register.jsp").forward(request, response);
+        // Forward tới trang đăng ký
+        request.getRequestDispatcher("/WEB-INF/views/user/Register.jsp").forward(request, response);
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         request.setCharacterEncoding("UTF-8");
 
-        String tenDangNhap = request.getParameter("tenDangNhap");
+        // Ánh xạ dữ liệu từ form
+        String hoTen = request.getParameter("tenDangNhap"); // Form thiết kế ô Tên đăng nhập là Họ tên
         String email = request.getParameter("email");
         String matKhau = request.getParameter("matKhau");
         String soDienThoai = request.getParameter("soDienThoai");
         String diaChi = request.getParameter("diaChi");
 
-        if (nguoiDungDAO.kiemTraTonTai(tenDangNhap, email)) {
-            request.setAttribute("errorMessage", "Tên đăng nhập hoặc Email đã được sử dụng!");
-            // Đã xóa chữ /webapp
-            request.getRequestDispatcher("/views/dangky/Register.jsp").forward(request, response);
+        // Tạo đối tượng NguoiDung
+        NguoiDung newUser = new NguoiDung();
+        newUser.setHoTen(hoTen);
+        // Tự động tạo tenDangNhap từ email (phần trước chữ @)
+        newUser.setTenDangNhap(email != null && email.contains("@") ? email.split("@")[0] : soDienThoai);
+        newUser.setEmail(email);
+        newUser.setMatKhau(matKhau);
+        newUser.setSoDienThoai(soDienThoai);
+        newUser.setDiaChi(diaChi);
+        newUser.setVaiTro(0); // Mặc định là User thường
+
+        // Kiểm tra tồn tại và lưu vào DB
+        if (nguoiDungDAO.checkExist(email, soDienThoai)) {
+            request.setAttribute("errorMessage", "Email hoặc số điện thoại đã được sử dụng!");
+            request.getRequestDispatcher("/WEB-INF/views/user/Register.jsp").forward(request, response);
             return;
         }
 
-        String id = UUID.randomUUID().toString().substring(0, 30);
-        NguoiDung newUser = new NguoiDung(id, tenDangNhap, matKhau, email, soDienThoai, diaChi);
-        boolean isSuccess = nguoiDungDAO.themNguoiDung(newUser);
+        boolean isSuccess = nguoiDungDAO.insert(newUser);
 
         if (isSuccess) {
             request.setAttribute("successMessage", "Đăng ký thành công! Vui lòng đăng nhập.");
-            // Đã sửa lại đường dẫn đầy đủ, thêm thư mục dangnhap
-            request.getRequestDispatcher("/views/dangnhap/DangNhap.jsp").forward(request, response);
+            request.getRequestDispatcher("/WEB-INF/views/user/DangNhap.jsp").forward(request, response);
         } else {
-            request.setAttribute("errorMessage", "Đã xảy ra lỗi hệ thống. Vui lòng thử lại sau!");
-            // Đã sửa lại đường dẫn đầy đủ, thêm thư mục dangky
-            request.getRequestDispatcher("/views/dangky/Register.jsp").forward(request, response);
+            request.setAttribute("errorMessage", "Có lỗi xảy ra, vui lòng thử lại!");
+            request.getRequestDispatcher("/WEB-INF/views/user/Register.jsp").forward(request, response);
         }
     }
 }

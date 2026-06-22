@@ -3,31 +3,25 @@ package com.amthuchue.model;
 import java.sql.Timestamp;
 
 public class DonHang {
-    private String maDonHang;
-    private String maNguoiDung;
+    private int maDonHang;
+    private int maNguoiDung;
     private double tongTien;
     private String diaChiGiaoHang;
     private String phuongThucThanhToan;
     private Timestamp ngayDat;
-    private Timestamp ngayNhan;
+    private int trangThai; // 0: Chờ, 1: Giao, 2: Xong, 3: Huỷ
+
+    // Thuộc tính phụ (dùng khi JOIN bảng lấy tên khách hàng hiển thị)
+    private String hoTen;
 
     public DonHang() {}
 
-    public DonHang(String maDonHang, String maNguoiDung, double tongTien, String diaChiGiaoHang, String phuongThucThanhToan, Timestamp ngayDat, Timestamp ngayNhan) {
-        this.maDonHang = maDonHang;
-        this.maNguoiDung = maNguoiDung;
-        this.tongTien = tongTien;
-        this.diaChiGiaoHang = diaChiGiaoHang;
-        this.phuongThucThanhToan = phuongThucThanhToan;
-        this.ngayDat = ngayDat;
-        this.ngayNhan = ngayNhan;
-    }
+    // Getters and Setters
+    public int getMaDonHang() { return maDonHang; }
+    public void setMaDonHang(int maDonHang) { this.maDonHang = maDonHang; }
 
-    public String getMaDonHang() { return maDonHang; }
-    public void setMaDonHang(String maDonHang) { this.maDonHang = maDonHang; }
-
-    public String getMaNguoiDung() { return maNguoiDung; }
-    public void setMaNguoiDung(String maNguoiDung) { this.maNguoiDung = maNguoiDung; }
+    public int getMaNguoiDung() { return maNguoiDung; }
+    public void setMaNguoiDung(int maNguoiDung) { this.maNguoiDung = maNguoiDung; }
 
     public double getTongTien() { return tongTien; }
     public void setTongTien(double tongTien) { this.tongTien = tongTien; }
@@ -41,6 +35,9 @@ public class DonHang {
     public Timestamp getNgayDat() { return ngayDat; }
     public void setNgayDat(Timestamp ngayDat) { this.ngayDat = ngayDat; }
 
-    public Timestamp getNgayNhan() { return ngayNhan; }
-    public void setNgayNhan(Timestamp ngayNhan) { this.ngayNhan = ngayNhan; }
+    public int getTrangThai() { return trangThai; }
+    public void setTrangThai(int trangThai) { this.trangThai = trangThai; }
+
+    public String getHoTen() { return hoTen; }
+    public void setHoTen(String hoTen) { this.hoTen = hoTen; }
 }

@@ -10,7 +10,7 @@ import java.io.IOException;
 @WebServlet("/contact")
 public class LienHeCotroller extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        request.getRequestDispatcher("views/lienhe/LienHe.jsp").forward(request, response);
+        request.getRequestDispatcher("WEB-INF/views/lienhe/LienHe.jsp").forward(request, response);
     }
 
 }

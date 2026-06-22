@@ -11,39 +11,40 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 
-@WebServlet("/login")
+@WebServlet(name = "LoginController", value = "/login")
 public class LoginController extends HttpServlet {
-
-    private final NguoiDungDAO nguoiDungDAO = new NguoiDungDAO();
+    private NguoiDungDAO nguoiDungDAO = new NguoiDungDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        // Hiển thị giao diện đăng nhập
-        request.getRequestDispatcher("/views/dangnhap/DangNhap.jsp").forward(request, response);
+        // Forward tới trang đăng nhập
+        request.getRequestDispatcher("/WEB-INF/views/user/DangNhap.jsp").forward(request, response);
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        request.setCharacterEncoding("UTF-8");
-
-        String taiKhoan = request.getParameter("tenDangNhap"); // Có thể là Tên, Email hoặc SĐT
+        // Lấy dữ liệu từ form (name="tenDangNhap" dùng chung cho email/sđt theo thiết kế form của bạn)
+        String contact = request.getParameter("tenDangNhap");
         String matKhau = request.getParameter("matKhau");
 
-        // Gọi DAO kiểm tra thông tin dưới DB
-        NguoiDung user = nguoiDungDAO.kiemTraDangNhap(taiKhoan, matKhau);
+        // Gọi DAO để kiểm tra đăng nhập (Bạn cần viết hàm checkLogin trong NguoiDungDAO kiểm tra email/sđt/tendangnhap)
+        NguoiDung user = nguoiDungDAO.checkLogin(contact, matKhau);
 
         if (user != null) {
-            // 1. Đăng nhập thành công -> Lưu thông tin người dùng vào Session
+            // Đăng nhập thành công -> Lưu vào Session
             HttpSession session = request.getSession();
-            session.setAttribute("loggedInUser", user);
+            session.setAttribute("user", user);
 
-            // 2. Chuyển hướng người dùng (Ví dụ tạm thời chuyển tới trang Quản lý Sản phẩm Admin)
-            // Sau này bạn có thể phân quyền Admin/User ở đây
-            response.sendRedirect(request.getContextPath() + "/admin/products");
+            // Kiểm tra vai trò để điều hướng (Admin vào trang quản lý, User về trang chủ)
+            if (user.getVaiTro() == 1) {
+                response.sendRedirect(request.getContextPath() + "/admin/donhang");
+            } else {
+                response.sendRedirect(request.getContextPath() + "/");
+            }
         } else {
-            // Đăng nhập thất bại -> Trả về trang đăng nhập kèm lỗi
-            request.setAttribute("errorMessage", "Tài khoản hoặc mật khẩu không chính xác!");
-            request.getRequestDispatcher("/views/dangnhap/DangNhap.jsp").forward(request, response);
+            // Đăng nhập thất bại -> Trả về thông báo lỗi
+            request.setAttribute("errorMessage", "Sai thông tin đăng nhập hoặc mật khẩu!");
+            request.getRequestDispatcher("/WEB-INF/views/user/DangNhap.jsp").forward(request, response);
         }
     }
 }

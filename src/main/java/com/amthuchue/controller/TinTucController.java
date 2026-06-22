@@ -10,6 +10,6 @@ import java.io.IOException;
 @WebServlet("/news")
 public class TinTucController  extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        request.getRequestDispatcher("views/tintuc/TinTuc.jsp").forward(request, response);
+        request.getRequestDispatcher("WEB-INF/views/tintuc/TinTuc.jsp").forward(request, response);
     }
 }

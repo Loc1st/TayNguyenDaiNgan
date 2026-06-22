@@ -12,7 +12,7 @@ import java.io.IOException;
 public class GoiThieuController extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-        request.getRequestDispatcher("/views/gioithieu/GioiThieu.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/gioithieu/GioiThieu.jsp").forward(request, response);
     }
 
 

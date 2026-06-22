@@ -10,6 +10,6 @@ import java.io.IOException;
 @WebServlet("/products")
 public class SanPhamController extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        request.getRequestDispatcher("views/sanpham/SanPham.jsp").forward(request, response);
+        request.getRequestDispatcher("WEB-INF/views/sanpham/SanPham.jsp").forward(request, response);
     }
 }
