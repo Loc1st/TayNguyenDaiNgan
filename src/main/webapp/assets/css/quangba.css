@@ -124,7 +124,8 @@ img {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: url("image/dainoihue.jpg") center / cover no-repeat;
+  background: url("../images/quangba/taynguyen1.jpg")
+  center / cover no-repeat;
 }
 
 .hero-overlay {

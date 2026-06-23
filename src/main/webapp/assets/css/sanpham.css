@@ -1,9 +1,16 @@
 :root {
   /* Màu vàng chủ đạo theo yêu cầu */
-  --color-primary: rgb(234 205 110 / 90%);
-  --color-primary-light: #eae7d6;
-  --color-primary-dark: #c9a227;
-  --color-accent: #d4a520;
+  --color-primary:#146c43;
+
+  --color-primary-light:#eef7f1;
+
+  --color-primary-dark:#0b3d2e;
+
+  --color-accent:#d8902f;
+
+  --color-coffee:#4a2c1a;
+
+  --color-bazan:#8f3f1f;
   --color-background: #faf9f7;
   --color-card: #ffffff;
   --color-text: #2c2c2c;
@@ -106,7 +113,12 @@ a {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: url("/placeholder.svg?height=400&width=1200") center / cover no-repeat;
+  background:
+          linear-gradient(
+                  rgba(11,61,46,.65),
+                  rgba(11,61,46,.65)
+          ),
+          url("../images/quangba/Cà Phê Buôn Ma Thuột.jpg");
   opacity: 0.06;
 }
 
@@ -433,9 +445,16 @@ a {
   font-size: 0.875rem;
   font-weight: 600;
   font-family: var(--font-sans);
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
-  color: #1a1a1a;
-  border: none;
+  background:
+          linear-gradient(
+                  135deg,
+                  #146c43,
+                  #1f8a5b
+          );
+
+  color:white;
+
+  border:none;
   cursor: pointer;
   opacity: 0;
   transform: translateY(100%);
@@ -448,7 +467,18 @@ a {
 }
 
 .btn-add-cart:hover {
-  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-primary) 100%);
+  background:
+          linear-gradient(
+                  135deg,
+                  #4a2c1a,
+                  #8f3f1f
+          );
+
+  transform:translateY(-3px);
+
+  box-shadow:
+          0 10px 25px
+          rgba(20,108,67,.3);
 }
 
 /* Product Info */
@@ -459,7 +489,11 @@ a {
 .product-category {
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--color-primary-dark);
+  background:#eef7f1;
+
+  color:#146c43;
+
+  border:1px solid #146c43;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -525,7 +559,7 @@ a {
 .price-current {
   font-size: 1.125rem;
   font-weight: 700;
-  color: var(--color-primary-dark);
+  color: var(--color-coffee);
 }
 
 .product-sold {

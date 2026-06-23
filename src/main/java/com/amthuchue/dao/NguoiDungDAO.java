@@ -27,7 +27,15 @@ public class NguoiDungDAO {
     }
 
     public NguoiDung checkLogin(String contact, String matKhau) {
-        String sql = "SELECT * FROM nguoidung WHERE (tendangnhap = ? OR email = ? OR sodienthoai = ?) AND matkhau = ?";
+
+        System.out.println("CONTACT = " + contact);
+        System.out.println("PASSWORD = " + matKhau);
+
+        String sql =
+                "SELECT * FROM nguoidung " +
+                        "WHERE (tendangnhap = ? OR email = ? OR sodienthoai = ?) " +
+                        "AND matkhau = ?";
+
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
@@ -37,15 +45,25 @@ public class NguoiDungDAO {
             ps.setString(4, matKhau);
 
             ResultSet rs = ps.executeQuery();
+
             if (rs.next()) {
+
+                System.out.println("LOGIN SUCCESS");
+                System.out.println("UID = " + rs.getInt("uid"));
+                System.out.println("EMAIL = " + rs.getString("email"));
+                System.out.println("VAITRO = " + rs.getInt("vaitro"));
+
                 return mapResultSetToNguoiDung(rs);
             }
+
+            System.out.println("LOGIN FAILED");
+
         } catch (SQLException e) {
             e.printStackTrace();
         }
-        return null; // Trả về null nếu sai thông tin
-    }
 
+        return null;
+    }
 
     public NguoiDung findByContact(String contact) {
         String sql = "SELECT * FROM nguoidung WHERE tendangnhap = ? OR email = ? OR sodienthoai = ?";
@@ -174,5 +192,25 @@ public class NguoiDungDAO {
             e.printStackTrace();
         }
         return list;
+    }
+
+    public boolean updateVaiTro(int uid, int vaiTro) {
+
+        String sql =
+                "UPDATE nguoidung SET vaitro = ? WHERE uid = ?";
+
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, vaiTro);
+            ps.setInt(2, uid);
+
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return false;
     }
 }

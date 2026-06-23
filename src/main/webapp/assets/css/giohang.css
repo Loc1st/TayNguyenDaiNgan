@@ -190,7 +190,7 @@ a {
 }
 
 .cart-header h2 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.5rem;
   font-weight: 600;
 }
@@ -386,7 +386,7 @@ a {
 }
 
 .summary-card h3 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.375rem;
   font-weight: 600;
   margin-bottom: 1.5rem;

@@ -31,20 +31,44 @@ public class LoginController extends HttpServlet {
         NguoiDung user = nguoiDungDAO.checkLogin(contact, matKhau);
 
         if (user != null) {
-            // Đăng nhập thành công -> Lưu vào Session
+
+            System.out.println("LOGIN OK");
+            System.out.println("ROLE = " + user.getVaiTro());
+
             HttpSession session = request.getSession();
             session.setAttribute("user", user);
 
-            // Kiểm tra vai trò để điều hướng (Admin vào trang quản lý, User về trang chủ)
             if (user.getVaiTro() == 1) {
-                response.sendRedirect(request.getContextPath() + "/admin/donhang");
+
+                    System.out.println("GO ADMIN");
+
+                response.sendRedirect(
+                        request.getContextPath()
+                                + "/"
+                );
+
             } else {
-                response.sendRedirect(request.getContextPath() + "/");
+
+                System.out.println("GO USER");
+
+                response.sendRedirect(
+                        request.getContextPath()
+                                + "/"
+                );
             }
+
         } else {
-            // Đăng nhập thất bại -> Trả về thông báo lỗi
-            request.setAttribute("errorMessage", "Sai thông tin đăng nhập hoặc mật khẩu!");
-            request.getRequestDispatcher("/WEB-INF/views/user/DangNhap.jsp").forward(request, response);
+
+            System.out.println("LOGIN FAIL");
+
+            request.setAttribute(
+                    "errorMessage",
+                    "Sai thông tin đăng nhập hoặc mật khẩu!"
+            );
+
+            request.getRequestDispatcher(
+                    "/WEB-INF/views/user/DangNhap.jsp"
+            ).forward(request, response);
         }
     }
 }

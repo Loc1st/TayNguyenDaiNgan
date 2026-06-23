@@ -6,17 +6,24 @@
     }
 
     .footer-custom {
-        background: linear-gradient(135deg, #ffffff 0%, #fffbf0 50%, #fef3e2 100%);
-        box-shadow: 0 -8px 20px rgba(120, 53, 15, 0.2);
-        border-top: 2px solid rgba(120, 53, 15, 0.4);
-        color: var(--text-dark);
+        background: linear-gradient(
+                135deg,
+                #0b3d2e 0%,
+                #146c43 55%,
+                #1f8a5b 100%
+        );
+
+        box-shadow:
+                0 -8px 20px rgba(0,0,0,.25);
+        border-top: 2px solid #d4af37;
+        color: #f7f3e9;
         margin-top: auto;
         /* Giúp footer luôn nằm ở cuối trang */
     }
 
     .footer-logo {
         border-radius: 50%;
-        border: 3px solid #78350f;
+        border: 3px solid #d4af37;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
         transition: transform 0.3s ease;
     }
@@ -27,19 +34,19 @@
 
     .footer-title {
         font-weight: 700;
-        color: #78350f;
+        color: #f0c75e;
         letter-spacing: 0.5px;
     }
 
     .footer-text {
         font-size: 0.94rem;
-        color: var(--text-dark);
+        color: #e8e3d7;
         line-height: 1.6;
     }
 
     .footer-heading {
         font-weight: 700;
-        color: #78350f;
+        color: #f0c75e;
         margin-bottom: 1.2rem;
         position: relative;
         display: inline-block;
@@ -52,7 +59,11 @@
         left: 0;
         width: 45px;
         height: 4px;
-        background: linear-gradient(90deg, #fbbf24, #d97706);
+        background: linear-gradient(
+                90deg,
+                #d4af37,
+                #f0c75e
+        );
         border-radius: 3px;
     }
 
@@ -71,13 +82,13 @@
 
     .footer-links a {
         text-decoration: none;
-        color: var(--text-dark);
+        color: #e8e3d7;
         transition: all 0.3s ease;
         position: relative;
     }
 
     .footer-links a:hover {
-        color: #d97706;
+        color: #f0c75e;
         padding-left: 8px;
     }
 
@@ -96,31 +107,35 @@
 
     .footer-contact i {
         margin-right: 10px;
-        color: #d97706;
+        color: #f0c75e;
         width: 18px;
         text-align: center;
     }
 
     .footer-social a {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 40px;
-        height: 40px;
-        margin-right: 12px;
-        font-size: 1.35rem;
-        color: #78350f;
-        background: #fff;
-        border-radius: 50%;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        transition: all 0.4s ease;
+
+        color: #f0c75e;
+
+        background: rgba(255,255,255,.08);
+
+        border: 1px solid rgba(212,175,55,.35);
+
+        backdrop-filter: blur(8px);
     }
 
     .footer-social a:hover {
-        transform: translateY(-5px) scale(1.1);
-        background: linear-gradient(135deg, #fbbf24, #d97706);
-        color: white !important;
-        box-shadow: 0 8px 20px rgba(217, 119, 6, 0.4);
+
+        background: linear-gradient(
+                135deg,
+                #d4af37,
+                #f0c75e
+        );
+
+        color: #0b3d2e !important;
+
+        transform:
+                translateY(-5px)
+                scale(1.1);
     }
 
     .footer-line {
@@ -130,7 +145,7 @@
 
     .footer-copy {
         font-size: 0.9rem;
-        color: #78350f;
+        color: #d9d9d9;
         font-weight: 500;
     }
 
@@ -153,11 +168,11 @@
 
             <div class="col-lg-3 col-md-6">
                 <div class="d-flex align-items-center gap-3 mb-4">
-                    <img src="${pageContext.request.contextPath}/views/logo-img/logo.png" alt="Ẩm Thực Huế" width="60" class="footer-logo">
-                    <h5 class="mb-0 footer-title">Ẩm Thực Huế</h5>
+                    <img src="${pageContext.request.contextPath}/assets/images/logo-img/logo.png" alt="Tây Nguyên Đại Ngàn" width="60" class="footer-logo">
+                    <h5 class="mb-0 footer-title">Tây Nguyên Đại Ngàn</h5>
                 </div>
                 <p class="footer-text">
-                    Đặc sản Huế chuẩn vị truyền thống – chất lượng – an toàn – giao hàng nhanh chóng toàn quốc.
+                    Đặc sản Tây Nguyên chuẩn vị truyền thống người đồng bào vùng cao – chất lượng – an toàn – giao hàng nhanh chóng toàn quốc.
                 </p>
             </div>
 
@@ -205,7 +220,7 @@
         <hr class="footer-line">
 
         <div class="text-center footer-copy">
-            © 2025 <strong>Ẩm Thực Huế</strong>. Tất cả quyền được bảo lưu.
+            © 2025 <strong>Tây Nguyên Đại Ngàn</strong>. Tất cả quyền được bảo lưu.
         </div>
     </div>
 </footer>

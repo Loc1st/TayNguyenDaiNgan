@@ -6,7 +6,7 @@ import java.sql.SQLException;
 
 public class DBConnection {
     // Cấu hình thông tin kết nối MySQL trong XAMPP
-    private static final String URL = "jdbc:mysql://localhost:3306/amthuchue?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true";
+    private static final String URL = "jdbc:mysql://localhost:3306/quangbaamthuc?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true";
     private static final String USERNAME = "root";
     private static final String PASSWORD = "";
 

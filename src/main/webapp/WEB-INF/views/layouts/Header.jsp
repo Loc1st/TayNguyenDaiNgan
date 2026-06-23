@@ -8,15 +8,27 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
     /* Hue Food Theme */
     :root {
-        --primary-yellow: #fbbf24;
-        --secondary-orange: #f59e0b;
-        --dark-brown: #78350f;
-        --light-bg: #fefce8;
-        --text-dark: #3f2f1c;
+        --primary-green: #146c43;
+        --secondary-green: #0b3d2e;
+        --accent-gold: #d4af37;
+        --accent-gold-light: #f0c75e;
+
+        --light-bg: #f7f3e9;
+        --text-light: #f5f5f5;
+        --text-dark: #1f2937;
+    }
+
+    .cta-content h2,
+    .story-title,
+    .intro-content h2,
+    .hero-content h1{
+
+        font-family: "Montserrat", sans-serif;
+        font-weight: 800;
     }
 
     body {
@@ -25,16 +37,23 @@
 
     /* Navbar */
     .navbar-custom {
-        background: linear-gradient(135deg, #ffffff 0%, #fffbf0 50%, #fef3e2 100%);
-        box-shadow: 0 8px 20px rgba(120, 53, 15, 0.25);
-        padding: 1rem 0;
-        border-bottom: 2px solid rgba(120, 53, 15, 0.4);
+        background: linear-gradient(
+                135deg,
+                #0b3d2e 0%,
+                #146c43 60%,
+                #1f8a5b 100%
+        );
+
+        border-bottom: 2px solid rgba(212,175,55,.35);
+
+        box-shadow:
+                0 8px 25px rgba(0,0,0,.25);
     }
 
     .navbar-brand {
         font-size: 1.6rem;
         font-weight: 700;
-        color: #78350f !important;
+        color: #f0c75e !important;
         display: flex;
         align-items: center;
         gap: 0.75rem;
@@ -49,7 +68,7 @@
 
     /* Menu link */
     .navbar-custom .nav-link {
-        color: #78350f !important;
+        color: #f7f3e9 !important;
         font-weight: 500;
         font-size: 0.95rem;
         transition: all 0.3s ease;
@@ -59,7 +78,7 @@
     }
 
     .navbar-custom .nav-link:hover {
-        color: #d97706 !important;
+        color: #f0c75e !important;
     }
 
     /* Underline hover */
@@ -115,11 +134,17 @@
     .navbar-custom .bi {
         font-size: 1.25rem;
         transition: all 0.3s ease;
+        color: #f0c75e;
+        display: inline-block;
     }
 
     .navbar-custom .nav-link:hover .bi {
         transform: scale(1.15);
-        color: linear-gradient(90deg, #fbbf24, #d97706);
+        background: linear-gradient(90deg, #fbbf24, #d97706);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
     }
 
     /* Cart badge */
@@ -168,7 +193,11 @@
         }
 
         .navbar-custom .nav-link::after {
-            display: none;
+            background: linear-gradient(
+                    90deg,
+                    #d4af37,
+                    #f0c75e
+            );
         }
 
         .search-dropdown {
@@ -187,8 +216,8 @@
 <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
     <div class="container-fluid px-3 px-md-4">
         <a class="navbar-brand" href="${pageContext.request.contextPath}/">
-            <img src="${pageContext.request.contextPath}/views/logo-img/logo.png" alt="Logo Ẩm Thực Huế" width="50">
-            <span>Ẩm Thực Huế</span>
+            <img src="${pageContext.request.contextPath}/assets/images/logo-img/logo.png" alt="Logo Ẩm Thực Huế" width="50">
+            <span>Tây Nguyên Đại Ngàn</span>
         </a>
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -216,24 +245,6 @@
 
             <ul class="navbar-nav d-flex align-items-center gap-2">
 
-                <li class="nav-item">
-                    <div class="position-relative d-inline-block">
-                        <a class="nav-link p-2" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="bi bi-search fs-5"></i>
-                    </a>
-
-                    <div class="dropdown-menu dropdown-menu-end search-dropdown p-4 shadow-lg border-0"
-                         style="width: 360px; min-width: 300px; z-index: 1070 !important; margin-top: 12px; border-radius: 16px;">
-                        <form class="d-flex gap-3" action="${pageContext.request.contextPath}/search" method="GET">
-                            <input class="form-control form-control-lg rounded-pill border-2 border-warning"
-                                   type="search" name="keyword" placeholder="Tìm mắm, bánh bèo, chè Huế..." autocomplete="off" required autofocus>
-                            <button class="btn btn-warning btn-lg rounded-pill px-4 shadow" type="submit">Tìm</button>
-                        </form>
-                        <div class="dropdown-divider my-3"></div>
-                        <small class="text-muted px-2">Gõ tên món hoặc nguyên liệu để tìm nhanh</small>
-                    </div>
-                    </div>
-                </li>
 
                 <li class="nav-item">
                     <a class="nav-link position-relative" href="${pageContext.request.contextPath}/cart">
@@ -247,18 +258,90 @@
                 </li>
 
                 <c:choose>
-                    <c:when test="${not empty sessionScope.loggedInUser}">
+                    <c:when test="${not empty sessionScope.user}">
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <i class="bi bi-person-circle"></i>
-                                <span class="d-none d-md-inline ms-2">${sessionScope.loggedInUser.tenDangNhap}</span>
+                                <span class="d-none d-md-inline ms-2">${sessionScope.user.hoTen}</span>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end">
-                                <c:if test="${sessionScope.loggedInUser.tenDangNhap == 'admin'}">
-                                    <li><a class="dropdown-item" href="${pageContext.request.contextPath}/admin/products"><i class="bi bi-gear me-2"></i>Quản trị</a></li>
+
+                                <c:if test="${sessionScope.user.vaiTro == 1}">
+
+                                    <li>
+                                        <h6 class="dropdown-header">Quản trị</h6>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           href="${pageContext.request.contextPath}/admin?action=qlsanpham">
+                                            <i class="bi bi-box-seam me-2"></i>
+                                            Quản lý Sản phẩm
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           href="${pageContext.request.contextPath}/admin?action=qltintuc">
+                                            <i class="bi bi-newspaper me-2"></i>
+                                            Quản lý Tin tức
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           href="${pageContext.request.contextPath}/admin?action=qldonhang">
+                                            <i class="bi bi-receipt me-2"></i>
+                                            Quản lý Đơn hàng
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           href="${pageContext.request.contextPath}/admin?action=qllienhe">
+                                            <i class="bi bi-envelope-at me-2"></i>
+                                            Quản lý Liên hệ
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           href="${pageContext.request.contextPath}/admin?action=qltaikhoan">
+                                            <i class="bi bi-people me-2"></i>
+                                            Quản lý Tài khoản
+                                        </a>
+                                    </li>
+
                                     <li><hr class="dropdown-divider"></li>
+
                                 </c:if>
-                                <li><a class="dropdown-item text-danger" href="${pageContext.request.contextPath}/logout"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
+
+                                <!-- USER -->
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       href="${pageContext.request.contextPath}/user/profile">
+                                        <i class="bi bi-person-lines-fill me-2"></i>
+                                        Quản lý tài khoản
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       href="${pageContext.request.contextPath}/user/orders">
+                                        <i class="bi bi-receipt me-2"></i>
+                                        Đơn hàng của tôi
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item text-danger"
+                                       href="${pageContext.request.contextPath}/logout">
+                                        <i class="bi bi-box-arrow-right me-2"></i>
+                                        Đăng xuất
+                                    </a>
+                                </li>
+
                             </ul>
                         </li>
                     </c:when>
@@ -275,3 +358,4 @@
         </div>
     </div>
 </nav>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
